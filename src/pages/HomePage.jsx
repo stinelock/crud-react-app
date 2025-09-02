@@ -9,18 +9,17 @@ export default function HomePage() {
 
     async function getUsers() {
       const data = localStorage.getItem("users"); // get the data from local storage
+
       let usersData = []; // parse the data from string to javascript array
 
       if (data) {
         usersData = JSON.parse(data);
       } else {
         usersData = await fetchUsers();
+        console.log(usersData);
       }
 
-      console.log(usersData);
       setUsers(usersData);
-
-      usersData.sort((user1, user2) => user1.name.localeCompare(user2.name));
     }
   }, []);
 
@@ -28,8 +27,6 @@ export default function HomePage() {
     const response = await fetch(
       "https://raw.githubusercontent.com/cederdorff/race/master/data/users.json"
     ); // fetch the data from the API
-
-    console.log("Respons status:", response.status);
     const data = await response.json(); // parse the data from string to javascript array
 
     localStorage.setItem("users", JSON.stringify(data)); // save the data to local storage
